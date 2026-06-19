@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Muwafaq | Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #050507;
+            --card-bg: #0c0c12;
+            --card-border: #181824;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-blue: #2563eb;
+            --accent-purple: #7c3aed;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+        body { background-color: var(--bg-color); color: var(--text-main); padding: 40px 20px; display: flex; justify-content: center; min-height: 100vh; overflow-x: hidden; }
+
+        .container { max-width: 1200px; width: 100%; }
+
+        .bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+        .card { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 30px; transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.3s; opacity: 0; transform: translateY(20px); display: flex; flex-direction: column; justify-content: space-between; }
+
+        .card.show { opacity: 1; transform: translateY(0); }
+
+        .card:hover { transform: translateY(-5px); border-color: #3b82f6; box-shadow: 0 15px 30px rgba(59, 130, 246, 0.1); }
+
+        /* Grid Layout Positions */
+        .profile-card { grid-column: span 2; grid-row: span 2; background: linear-gradient(145deg, #0c0c12, #151522); }
+        .expertise-card { grid-column: span 2; }
+        .creative-oversight-card { grid-column: span 4; }
+        .case-card { grid-column: span 2; grid-row: span 2; border-top: 4px solid var(--accent-blue); }
+        .brands-card { grid-column: span 4; }
+        .contact-card { grid-column: span 4; text-align: center; padding: 45px; background: linear-gradient(90deg, #0f0c24, #0c0c12); align-items: center; justify-content: center; }
+
+        .tag { display: inline-block; background: rgba(255,255,255,0.04); padding: 5px 12px; border-radius: 100px; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; border: 1px solid rgba(255,255,255,0.05); }
+
+        h1 { font-size: 2.6rem; font-weight: 800; margin-bottom: 10px; background: linear-gradient(to right, #fff, #a3a3c2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 12px; }
+        h3 { font-size: 1.1rem; color: #fff; margin-bottom: 5px; }
+        p { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
+
+        .skills-list, .brands-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+        .skill-item, .brand-item { background: rgba(255,255,255,0.02); padding: 6px 14px; border-radius: 10px; font-size: 0.85rem; border: 1px solid var(--card-border); color: #d1d5db; }
+        .brand-item:hover { background: rgba(59, 130, 246, 0.08); border-color: var(--accent-blue); color: #fff; }
+
+        .project-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 20px; }
+        .mini-project { background: rgba(255,255,255,0.01); border: 1px solid var(--card-border); padding: 18px; border-radius: 14px; }
+
+        .contact-info { margin-top: 20px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .contact-link { display: inline-block; padding: 12px 24px; background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); color: #fff; border-radius: 14px; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        .contact-link:hover { background: #fff; color: #000; transform: translateY(-3px); }
+
+        @media (max-width: 900px) { 
+            .bento-grid { grid-template-columns: repeat(2, 1fr); } 
+            .creative-oversight-card, .brands-card, .contact-card { grid-column: span 2; }
+        }
+        @media (max-width: 600px) { 
+            .bento-grid { grid-template-columns: 1fr; } 
+            .card { grid-column: span 1 !important; grid-row: span 1 !important; padding: 25px; } 
+            .project-mini-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="bento-grid">
+            
+            <!-- Profile Card -->
+            <div class="card profile-card">
+                <div>
+                    <span class="tag">Digital Marketing Leader</span>
+                    <h1>Mohammed Muwafaq</h1>
+                    <p style="font-size: 1.1rem; color: #e5e7eb; margin-top: 10px;">I bridge the gap between complex business goals and creative execution. Specializing in brand strategy, high-fidelity art direction, and conversion copywriting.</p>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--accent-blue); font-weight: 500;">📍 Basra, Iraq • Available for Global Roles</p>
+            </div>
+
+            <!-- Expertise Card -->
+            <div class="card expertise-card">
+                <div>
+                    <span class="tag">Core Capabilities</span>
+                    <h2>Strategic Value Innovation</h2>
+                </div>
+                <div class="skills-list">
+                    <span class="skill-item">Brand Architecture</span>
+                    <span class="skill-item">Art Direction</span>
+                    <span class="skill-item">Creative Copywriting</span>
+                    <span class="skill-item">CRM & Marketing Operations</span>
+                </div>
+            </div>
+
+            <!-- Case Study: Rubbaza -->
+            <div class="card case-card" style="border-top-color: var(--accent-purple);">
+                <div>
+                    <span class="tag">Case Study</span>
+                    <h2>Rubbaza</h2>
+                    <h3>Project Manager & Brand Strategist</h3>
+                    <p style="margin-top: 8px;">Repositioned Iraqi cultural heritage for a modern global audience. Directed product launch protocols, supplier quality syncs, and targeted campaigns that successfully captured international tourists and the global diaspora.</p>
+                </div>
+            </div>
+
+            <!-- Case Study: WECO -->
+            <div class="card case-card">
+                <div>
+                    <span class="tag">Case Study</span>
+                    <h2>WECO Medical Services</h2>
+                    <h3>Marketing Manager</h3>
+                    <p style="margin-top: 8px;">Managed multi-channel footprints for premium home care services. Engineered unified communication voices and spearheaded a massive on-ground brand activation at the University of Basra Festival.</p>
+                </div>
+            </div>
+
+            <!-- Creative Oversight Card -->
+            <div class="card creative-oversight-card">
+                <div>
+                    <span class="tag">Creative Leadership</span>
+                    <h2>Art Direction & Content Engineering</h2>
+                    <p>Acting as the strategic mind behind visuals and copy for market authorities:</p>
+                    <div class="project-mini-grid">
+                        <div class="mini-project"><h3>Hyfun</h3><p>Full content strategy and corporate visual art direction via Pastel.</p></div>
+                        <div class="mini-project"><h3>Future Dent</h3><p>Spearheaded medical copywriting and aesthetic content direction (2024).</p></div>
+                        <div class="mini-project"><h3>Sama Karbala</h3><p>Supervised visual brand asset generation and messaging flow.</p></div>
+                        <div class="mini-project"><h3>Al-Madar Premium</h3><p>Premium visual identity and high-end copy structure.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brands Section -->
+            <div class="card brands-card">
+                <div>
+                    <span class="tag">Brand Collaborations</span>
+                    <h2>Trusted Across Market Sectors (25+ Brands)</h2>
+                    <p>Delivering calculated growth across Healthcare, Industrial, and F&B sectors through Freelance, Pastel, and Dental Point:</p>
+                </div>
+                <div class="brands-grid">
+                    <span class="brand-item">Careem</span><span class="brand-item">Espresso Lab Iraq</span><span class="brand-item">Future Dent Clinic</span>
+                    <span class="brand-item">Dental Point</span><span class="brand-item">Al-Thanaya Supply</span><span class="brand-item">Blend House</span>
+                    <span class="brand-item">Africa Cafe</span><span class="brand-item">Awtar Restaurant</span><span class="brand-item">Al-Rafidain Group</span>
+                    <span class="brand-item">Al-Nour Pipes</span><span class="brand-item">Senmar 2013</span><span class="brand-item">Al-Madar Premium</span>
+                    <span class="brand-item">Mandaloun</span><span class="brand-item">Al-Hayat Iraq</span><span class="brand-item">Basratna Kitchen</span>
+                </div>
+            </div>
+
+            <!-- Contact Card -->
+            <div class="card contact-card">
+                <div>
+                    <h2>Let's build your brand's next major success story.</h2>
+                    <div class="contact-info">
+                        <a href="mailto:mohammedalsafr97@gmail.com" class="contact-link">📧 mohammedalsafr97@gmail.com</a>
+                        <a href="tel:+9647838850446" class="contact-link">📞 +9647838850446</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.card').forEach((card, index) => {
+                setTimeout(() => card.classList.add('show'), index * 80);
+            });
+        });
+    </script>
+</body>
+</html>
